@@ -1,0 +1,158 @@
+# لوحة تحرير مقهى الأخبار — Sveltia CMS
+backend:
+  name: github
+  repo: isselkouprosmpl-oss/maqhaalakhbar
+  branch: main
+  commit_messages:
+    create: "نشر: {{slug}}"
+    update: "تعديل: {{slug}}"
+    delete: "حذف: {{slug}}"
+site_url: https://maqhaalakhbar.info
+display_url: https://maqhaalakhbar.info
+logo_url: /assets/logo.jpg
+media_folder: assets/uploads
+public_folder: /assets/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 10000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 80
+          width: 1600
+          height: 1600
+collections:
+  - name: news_ar
+    label: "📰 الأخبار (عربي)"
+    label_singular: "خبر"
+    folder: _posts/ar
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-ar-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - {label: "عاجل", field: breaking, pattern: true}
+    fields:
+      - {name: lang, widget: hidden, default: ar}
+      - {name: title, label: "العنوان", widget: string}
+      - {name: date, label: "تاريخ النشر", widget: datetime}
+      - name: category
+        label: "القسم"
+        widget: select
+        default: national
+        options:
+          - {label: "وطني", value: national}
+          - {label: "دولي", value: international}
+          - {label: "اقتصاد", value: economie}
+          - {label: "رياضة", value: sport}
+          - {label: "ثقافة", value: culture}
+          - {label: "مجتمع", value: societe}
+          - {label: "رأي", value: opinion}
+      - {name: image, label: "الصورة الرئيسية", widget: image, required: false}
+      - {name: image_caption, label: "تعليق الصورة (اختياري)", widget: string, required: false}
+      - {name: summary, label: "ملخص قصير (سطر أو سطران)", widget: text, required: false}
+      - {name: video, label: "رابط فيديو يوتيوب (اختياري)", widget: string, required: false}
+      - {name: author, label: "الكاتب", widget: string, default: "هيئة التحرير", required: false}
+      - {name: breaking, label: "خبر عاجل؟ (يظهر في الشريط الأحمر)", widget: boolean, default: false}
+      - {name: featured, label: "خبر رئيسي / مختار؟", widget: boolean, default: false}
+      - {name: body, label: "نص الخبر", widget: markdown}
+  - name: news_fr
+    label: "📰 Articles (français)"
+    label_singular: "Article"
+    folder: _posts/fr
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-fr-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - {label: "Urgent", field: breaking, pattern: true}
+    fields:
+      - {name: lang, widget: hidden, default: fr}
+      - {name: title, label: "Titre", widget: string}
+      - {name: date, label: "Date de publication", widget: datetime}
+      - name: category
+        label: "Rubrique"
+        widget: select
+        default: national
+        options:
+          - {label: "National", value: national}
+          - {label: "International", value: international}
+          - {label: "Économie", value: economie}
+          - {label: "Sport", value: sport}
+          - {label: "Culture", value: culture}
+          - {label: "Société", value: societe}
+          - {label: "Opinion", value: opinion}
+      - {name: image, label: "Image principale", widget: image, required: false}
+      - {name: image_caption, label: "Légende (facultatif)", widget: string, required: false}
+      - {name: summary, label: "Chapeau / résumé court", widget: text, required: false}
+      - {name: video, label: "Lien vidéo YouTube (facultatif)", widget: string, required: false}
+      - {name: author, label: "Auteur", widget: string, default: "La rédaction", required: false}
+      - {name: breaking, label: "Urgent ? (bandeau rouge)", widget: boolean, default: false}
+      - {name: featured, label: "À la une ?", widget: boolean, default: false}
+      - {name: body, label: "Texte", widget: markdown}
+  - name: videos_ar
+    label: "🎬 الفيديوهات (عربي)"
+    label_singular: "فيديو"
+    folder: _videos
+    filter: {field: lang, value: ar}
+    create: true
+    slug: "ar-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - {name: lang, widget: hidden, default: ar}
+      - {name: title, label: "عنوان الفيديو", widget: string}
+      - {name: date, label: "التاريخ", widget: datetime}
+      - {name: youtube, label: "رابط يوتيوب", widget: string, hint: "https://www.youtube.com/watch?v=..."}
+      - {name: description, label: "وصف قصير", widget: text, required: false}
+  - name: videos_fr
+    label: "🎬 Vidéos (français)"
+    label_singular: "Vidéo"
+    folder: _videos
+    filter: {field: lang, value: fr}
+    create: true
+    slug: "fr-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - {name: lang, widget: hidden, default: fr}
+      - {name: title, label: "Titre", widget: string}
+      - {name: date, label: "Date", widget: datetime}
+      - {name: youtube, label: "Lien YouTube", widget: string, hint: "https://www.youtube.com/watch?v=..."}
+      - {name: description, label: "Description", widget: text, required: false}
+  - name: pages
+    label: "📄 الصفحات / Pages"
+    files:
+      - name: about_ar
+        label: "من نحن"
+        file: about.md
+        fields:
+          - {name: layout, widget: hidden, default: page}
+          - {name: lang, widget: hidden, default: ar}
+          - {name: permalink, widget: hidden, default: /about/}
+          - {name: title, label: "العنوان", widget: string}
+          - {name: body, label: "النص", widget: markdown}
+      - name: about_fr
+        label: "Qui sommes-nous"
+        file: fr/a-propos.md
+        fields:
+          - {name: layout, widget: hidden, default: page}
+          - {name: lang, widget: hidden, default: fr}
+          - {name: permalink, widget: hidden, default: /fr/a-propos/}
+          - {name: title, label: "Titre", widget: string}
+          - {name: body, label: "Texte", widget: markdown}
+  - name: settings
+    label: "⚙️ الإعدادات / Réglages"
+    files:
+      - name: social
+        label: "روابط التواصل والاتصال"
+        file: _data/settings.yml
+        fields:
+          - {name: facebook, label: "رابط فيسبوك", widget: string, required: false}
+          - {name: x, label: "رابط X (تويتر)", widget: string, required: false}
+          - {name: youtube, label: "رابط قناة يوتيوب", widget: string, required: false}
+          - {name: tiktok, label: "رابط تيك توك", widget: string, required: false}
+          - {name: whatsapp, label: "رابط قناة واتساب", widget: string, required: false}
+          - {name: email, label: "البريد الإلكتروني", widget: string, required: false}
+          - {name: phone, label: "الهاتف", widget: string, required: false}

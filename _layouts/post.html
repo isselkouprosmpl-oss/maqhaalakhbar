@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{%- assign L = page.lang -%}{%- assign t = site.data.i18n[L] -%}
+{%- assign c = site.data.categories | where: "key", page.category | first -%}
+<article class="article">
+  {% if c %}<a class="tag" style="background:{{ c.color }}" href="{{ t.prefix | append: c.key | append: '/' | relative_url }}">{{ c[L] }}</a>{% endif %}
+  <h1>{{ page.title }}</h1>
+  {% if page.summary and page.summary != "" %}<p class="lede">{{ page.summary }}</p>{% endif %}
+  <div class="meta">{% if page.author and page.author != "" %}<span>✍️ {{ t.by }} {{ page.author }}</span>{% endif %}<span>🕒 {% include date.html date=page.date lang=L %}</span></div>
+  {% if page.image and page.image != "" %}<figure><img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}">{% if page.image_caption %}<figcaption class="meta" style="margin-top:6px">{{ page.image_caption }}</figcaption>{% endif %}</figure>{% endif %}
+  {% if page.video and page.video != "" %}{% include yt.html url=page.video title=page.title %}{% endif %}
+  <div class="body">{{ content }}</div>
+  {%- assign u = page.url | absolute_url | url_encode -%}{%- assign tt = page.title | url_encode -%}
+  <div class="share"><b>{{ t.share }}:</b>
+    <a style="background:#25d366" href="https://wa.me/?text={{ tt }}%20{{ u }}" target="_blank" rel="noopener">WhatsApp</a>
+    <a style="background:#1877f2" href="https://www.facebook.com/sharer/sharer.php?u={{ u }}" target="_blank" rel="noopener">Facebook</a>
+    <a style="background:#111" href="https://x.com/intent/post?text={{ tt }}&url={{ u }}" target="_blank" rel="noopener">X</a>
+    <button style="background:var(--coffee)" onclick="navigator.clipboard.writeText(location.href);this.textContent='{{ t.copied }}'">{{ t.copy }}</button>
+  </div>
+</article>
+{%- assign rel = site.posts | where: "lang", L | where: "category", page.category -%}
+{%- assign n = 0 -%}
+{%- capture relhtml -%}{%- for p in rel -%}{%- if p.url != page.url and n < 3 -%}{% include card.html post=p lang=L %}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- if n > 0 %}
+<div class="sec-h"><h2>📌 {{ t.related }}</h2></div>
+<div class="grid">{{ relhtml }}</div>
+{%- endif %}

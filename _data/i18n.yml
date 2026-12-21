@@ -1,0 +1,70 @@
+ar:
+  dir: rtl
+  locale: ar_MR
+  name: "مقهى الأخبار"
+  name_html: "مقهى <span>الأخبار</span>"
+  tagline: "نرصد الحدث .. لنقدمه لك بوضوح"
+  home: /
+  prefix: /ar/
+  other_label: "Français"
+  other_url: /fr/
+  nav_home: "الرئيسية"
+  videos: "فيديو"
+  videos_url: /videos/
+  breaking: "عاجل"
+  latest: "آخر الأخبار"
+  picks: "مختارات المحرر"
+  opinion: "رأي"
+  more: "المزيد"
+  arrow: "←"
+  share: "شارك الخبر"
+  related: "أخبار ذات صلة"
+  empty: "لا توجد أخبار هنا بعد."
+  search: "ابحث في الموقع…"
+  about: "من نحن"
+  about_url: /about/
+  follow: "تابعنا"
+  rights: "جميع الحقوق محفوظة"
+  footer_about: "جريدة إلكترونية مستقلة تقدّم الأخبار الوطنية والدولية باللغتين العربية والفرنسية."
+  sections: "الأقسام"
+  journal: "الجريدة"
+  by: "بقلم"
+  copy: "نسخ الرابط"
+  copied: "تم النسخ ✓"
+  all_videos: "كل الفيديوهات"
+  months: ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
+fr:
+  dir: ltr
+  locale: fr_FR
+  name: "Café des Nouvelles"
+  name_html: "Café des <span>Nouvelles</span>"
+  tagline: "Nous suivons l'événement… pour vous le présenter clairement"
+  home: /fr/
+  prefix: /fr/
+  other_label: "العربية"
+  other_url: /
+  nav_home: "Accueil"
+  videos: "Vidéo"
+  videos_url: /fr/videos/
+  breaking: "Urgent"
+  latest: "Dernières actualités"
+  picks: "Sélection de la rédaction"
+  opinion: "Opinion"
+  more: "Voir plus"
+  arrow: "→"
+  share: "Partager"
+  related: "À lire aussi"
+  empty: "Aucun article pour le moment."
+  search: "Rechercher…"
+  about: "Qui sommes-nous"
+  about_url: /fr/a-propos/
+  follow: "Suivez-nous"
+  rights: "Tous droits réservés"
+  footer_about: "Journal en ligne indépendant : l'actualité nationale et internationale en arabe et en français."
+  sections: "Rubriques"
+  journal: "Le journal"
+  by: "Par"
+  copy: "Copier le lien"
+  copied: "Lien copié ✓"
+  all_videos: "Toutes les vidéos"
+  months: ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]

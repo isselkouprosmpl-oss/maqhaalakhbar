@@ -1,0 +1,28 @@
+title: "مقهى الأخبار"
+description: "نرصد الحدث .. لنقدمه لك بوضوح"
+url: "https://maqhaalakhbar.info"
+baseurl: ""
+timezone: Africa/Nouakchott
+future: true
+permalink: /news/:year/:month/:day/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+collections:
+  videos:
+    output: false
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+feed:
+  path: feed.xml
+defaults:
+  - scope: {path: "_posts/ar"}
+    values: {layout: post, lang: ar}
+  - scope: {path: "_posts/fr"}
+    values: {layout: post, lang: fr}
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

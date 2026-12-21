@@ -1,0 +1,68 @@
+{%- assign L = page.lang | default: "ar" -%}{%- assign t = site.data.i18n[L] -%}{%- assign S = site.data.settings -%}
+{%- assign posts_l = site.posts | where: "lang", L -%}
+<!DOCTYPE html>
+<html lang="{{ L }}" dir="{{ t.dir }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{%- if page.title and page.layout != "home" %}{% assign ttl = page.title | append: " — " | append: t.name %}{% else %}{% assign ttl = t.name | append: " — " | append: t.tagline %}{% endif %}
+<title>{{ ttl | strip_html | escape }}</title>
+{%- assign desc = page.summary | default: page.description | default: t.tagline | strip_html | strip_newlines | truncate: 180 %}
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:site_name" content="{{ t.name }}">
+<meta property="og:title" content="{{ page.title | default: t.name | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:locale" content="{{ t.locale }}">
+{%- if page.image and page.image != "" %}<meta property="og:image" content="{{ page.image | absolute_url }}"><meta name="twitter:card" content="summary_large_image">
+{%- else %}<meta property="og:image" content="{{ '/assets/logo.jpg' | absolute_url }}">{% endif %}
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<link rel="icon" href="{{ '/assets/icon.jpg' | relative_url }}">
+<link rel="alternate" type="application/rss+xml" title="{{ t.name }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Noto+Kufi+Arabic:wght@700;800&family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body dir="{{ t.dir }}">
+<div class="topbar"><div class="wrap">
+  <div class="social">
+    {%- if S.facebook != "" %}<a href="{{ S.facebook }}" target="_blank" rel="noopener">Facebook</a>{% endif %}
+    {%- if S.x != "" %}<a href="{{ S.x }}" target="_blank" rel="noopener">X</a>{% endif %}
+    {%- if S.youtube != "" %}<a href="{{ S.youtube }}" target="_blank" rel="noopener">YouTube</a>{% endif %}
+    {%- if S.tiktok != "" %}<a href="{{ S.tiktok }}" target="_blank" rel="noopener">TikTok</a>{% endif %}
+    {%- if S.whatsapp != "" %}<a href="{{ S.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}
+  </div>
+  <a class="lang" href="{{ t.other_url | relative_url }}">{{ t.other_label }}</a>
+</div></div>
+<header class="mast"><div class="wrap">
+  <a class="brand" href="{{ t.home | relative_url }}"><img src="{{ '/assets/logo.jpg' | relative_url }}" alt="{{ t.name }}">
+    <div><div class="h1">{{ t.name_html }}</div><p>{{ t.tagline }}</p></div></a>
+  <div class="tools"><span class="date" id="d"></span>
+    <form class="search" action="https://www.google.com/search" target="_blank"><input type="hidden" name="as_sitesearch" value="maqhaalakhbar.info"><input name="q" placeholder="{{ t.search }}"><button aria-label="search">🔍</button></form></div>
+</div></header>
+<nav class="main"><div class="wrap">
+  <a href="{{ t.home | relative_url }}" class="{% if page.layout == 'home' %}on{% endif %}">{{ t.nav_home }}</a>
+  {%- for c in site.data.categories %}
+  <a href="{{ t.prefix | append: c.key | append: '/' | relative_url }}" class="{% if page.cat == c.key or page.category == c.key %}on{% endif %}">{{ c[L] }}</a>
+  {%- endfor %}
+  <a href="{{ t.videos_url | relative_url }}" class="{% if page.layout == 'videos' %}on{% endif %}">{{ t.videos }}</a>
+</div></nav>
+{%- assign br = posts_l | where_exp: "p", "p.breaking == true" -%}{%- if br.size == 0 %}{% assign br = posts_l %}{% endif %}
+{%- if br.size > 0 %}
+<div class="ticker"><div class="wrap"><b>{{ t.breaking }}</b><div class="tk"><span>{% for i in (1..2) %}{% for p in br limit:5 %}<i>●</i><a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endfor %}{% endfor %}</span></div></div></div>
+{%- endif %}
+<main class="wrap">
+{{ content }}
+</main>
+<footer><div class="wrap">
+  <div class="fg">
+    <div><img src="{{ '/assets/logo.jpg' | relative_url }}" alt=""><p>{{ t.footer_about }}</p>
+      {%- if S.email != "" or S.phone != "" %}<p>{% if S.email != "" %}✉️ <a href="mailto:{{ S.email }}">{{ S.email }}</a>{% endif %} {% if S.phone != "" %}☎️ <span dir="ltr">{{ S.phone }}</span>{% endif %}</p>{% endif %}
+      <div class="dots"><span style="background:#c62828">📰</span><span style="background:#1f6fd1">🌐</span><span style="background:#2e7d32">▶</span><span style="background:#ef8a17">🎙</span><span style="background:#7b4fc2">📊</span></div></div>
+    <div><h5>{{ t.sections }}</h5><ul>{% for c in site.data.categories %}<li><a href="{{ t.prefix | append: c.key | append: '/' | relative_url }}">{{ c[L] }}</a></li>{% endfor %}</ul></div>
+    <div><h5>{{ t.journal }}</h5><ul><li><a href="{{ t.about_url | relative_url }}">{{ t.about }}</a></li><li><a href="{{ t.videos_url | relative_url }}">{{ t.videos }}</a></li><li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li></ul></div>
+  </div>
+  <div class="copy">© {{ site.time | date: "%Y" }} {{ t.name }} — {{ t.rights }}</div>
+</div></footer>
+<script>try{document.getElementById('d').textContent=new Date().toLocaleDateString('{% if L == "ar" %}ar-MR{% else %}fr-FR{% endif %}',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}catch(e){}</script>
+</body></html>

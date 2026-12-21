@@ -1,0 +1,9 @@
+{%- comment -%} include.post include.cat {%- endcomment -%}
+<div class="ph" style="background:linear-gradient(135deg,{{ include.cat.color | default: '#1f6fd1' }},#13254a)">
+  {%- if include.post.image and include.post.image != "" -%}
+  <img src="{{ include.post.image | relative_url }}" alt="{{ include.post.title | escape }}" loading="lazy">
+  {%- elsif include.post.video and include.post.video != "" -%}
+  {%- capture _id %}{% include ytid.html url=include.post.video %}{% endcapture -%}
+  <img src="https://i.ytimg.com/vi/{{ _id | strip }}/hqdefault.jpg" alt="" loading="lazy">
+  {%- else -%}{{ include.cat.icon | default: "📰" }}{%- endif -%}
+</div>

@@ -1,0 +1,1 @@
+{%- assign _t = site.data.i18n[include.lang] -%}{%- assign _m = include.date | date: "%-m" | minus: 1 -%}{{ include.date | date: "%-d" }} {{ _t.months[_m] }} {{ include.date | date: "%Y" }}

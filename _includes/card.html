@@ -1,0 +1,9 @@
+{%- assign p = include.post -%}{%- assign _c = site.data.categories | where: "key", p.category | first -%}{%- assign _l = include.lang -%}
+{%- if include.style == "side" -%}
+<a class="sitem" href="{{ p.url | relative_url }}">{% include thumb.html post=p cat=_c %}
+  <div>{% if _c %}<span class="tag" style="background:{{ _c.color }}">{{ _c[_l] }}</span>{% endif %}<h3>{{ p.title }}</h3><div class="meta">🕒 {% include date.html date=p.date lang=_l %}</div></div></a>
+{%- else -%}
+<a class="card" href="{{ p.url | relative_url }}">{% include thumb.html post=p cat=_c %}
+  <div class="b">{% if _c %}<span class="tag" style="background:{{ _c.color }}">{{ _c[_l] }}</span>{% endif %}<h3>{{ p.title }}</h3>
+  <div class="meta"><span>🕒 {% include date.html date=p.date lang=_l %}</span>{% if p.video and p.video != "" %}<span>▶️</span>{% endif %}</div></div></a>
+{%- endif -%}

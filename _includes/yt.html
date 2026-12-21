@@ -1,0 +1,2 @@
+{%- capture _id %}{% include ytid.html url=include.url %}{% endcapture -%}{%- assign _id = _id | strip -%}
+<div class="yt" data-id="{{ _id }}"><img src="https://i.ytimg.com/vi/{{ _id }}/hqdefault.jpg" alt="{{ include.title | escape }}" loading="lazy"><button class="play" aria-label="play" onclick="var b=this.parentNode;b.innerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe>'">▶</button></div>

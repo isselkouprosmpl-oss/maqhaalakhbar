@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{%- assign L = page.lang -%}{%- assign t = site.data.i18n[L] -%}
+{%- assign c = site.data.categories | where: "key", page.cat | first -%}
+{%- assign list = site.posts | where: "lang", L | where: "category", page.cat -%}
+<div class="cat-head" style="background:linear-gradient(120deg,{{ c.color }},#13254a)"><span class="ic">{{ c.icon }}</span><h1>{{ c[L] }}</h1></div>
+{%- if list.size == 0 %}<div class="empty" style="margin-top:20px">{{ t.empty }}</div>
+{%- else %}
+<div class="grid" style="margin-top:22px">{% for p in list limit:60 %}{% include card.html post=p lang=L %}{% endfor %}</div>
+{%- endif %}

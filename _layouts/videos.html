@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{%- assign L = page.lang -%}{%- assign t = site.data.i18n[L] -%}
+{%- assign vids = site.videos | where: "lang", L | sort: "date" | reverse -%}
+<div class="cat-head"><span class="ic">🎬</span><h1>{{ t.videos }}</h1></div>
+{%- if vids.size == 0 %}<div class="empty" style="margin-top:20px">{{ t.empty }}</div>
+{%- else %}
+<div class="vgrid" style="margin-top:22px">{% for v in vids %}<div class="v card"><div>{% include yt.html url=v.youtube title=v.title %}</div><div class="b"><h3>{{ v.title }}</h3><div class="meta">🕒 {% include date.html date=v.date lang=L %}</div>{% if v.description %}<p>{{ v.description }}</p>{% endif %}</div></div>{% endfor %}</div>
+{%- endif %}

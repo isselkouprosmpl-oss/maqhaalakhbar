@@ -1,0 +1,1 @@
+{%- assign _y = include.url | strip | split: "v=" | last | split: "&" | first | split: "/" | last | split: "?" | first -%}{{ _y }}
