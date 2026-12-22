@@ -137,3 +137,5 @@ body[dir=ltr] .article .body{line-height:1.8}
 .follow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .follow a{background:rgba(255,255,255,.08);padding:6px 14px;border-radius:20px}
 @media(max-width:620px){.article h1{font-size:25px}.article .body{font-size:17px}}
+.demo-item{cursor:default}
+.v.demo-item .ph{height:170px;background:linear-gradient(135deg,#1f4f97,#0c1a36);position:relative}

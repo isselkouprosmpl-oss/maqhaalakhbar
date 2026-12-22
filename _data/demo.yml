@@ -1,0 +1,41 @@
+# بطاقات نموذجية مؤقتة تملأ الأماكن الفارغة في الصفحة الرئيسية، وتختفي تلقائيًا عند نشر أخبار حقيقية
+ar:
+  label: "نموذج"
+  posts:
+    - {category: international, title: "عنوان خبر دولي مهم يظهر في هذه المساحة"}
+    - {category: economie, title: "عنوان خبر اقتصادي عن الأسواق والأسعار"}
+    - {category: sport, title: "عنوان خبر رياضي عن نتائج المباريات"}
+    - {category: national, title: "عنوان خبر وطني يمتد على سطرين كحد أقصى"}
+    - {category: culture, title: "عنوان خبر ثقافي عن مهرجان أو إصدار جديد"}
+    - {category: societe, title: "عنوان تحقيق اجتماعي من قلب المدينة"}
+    - {category: international, title: "عنوان خبر من العالم العربي والإفريقي"}
+    - {category: economie, title: "عنوان تقرير اقتصادي حول السوق المحلية"}
+    - {category: sport, title: "عنوان خبر رياضي عن المنتخب الوطني"}
+  opinion:
+    - {author: "كاتب الرأي", title: "عنوان مقال رأي عن قضية تهم المواطن"}
+    - {author: "كاتبة الرأي", title: "عنوان مقال تحليلي عن الشأن الإقليمي"}
+  videos: ["عنوان تقرير مصوّر", "حلقة بودكاست: قهوة الصباح", "عنوان مقابلة خاصة"]
+  media_title: "فيديو وبودكاست"
+  nl_title: "قهوة الصباح في بريدك"
+  nl_text: "أهم الأخبار كل صباح، باختصار ووضوح."
+  nl_btn: "تابعنا"
+fr:
+  label: "Exemple"
+  posts:
+    - {category: international, title: "Titre d'une actualité internationale importante"}
+    - {category: economie, title: "Titre d'un article sur les marchés et les prix"}
+    - {category: sport, title: "Titre d'un article sur les résultats sportifs"}
+    - {category: national, title: "Titre d'un article national sur deux lignes"}
+    - {category: culture, title: "Titre d'un article culturel sur un festival"}
+    - {category: societe, title: "Titre d'une enquête au cœur de la ville"}
+    - {category: international, title: "Titre d'une actualité du monde arabe et de l'Afrique"}
+    - {category: economie, title: "Titre d'un dossier économique sur le marché local"}
+    - {category: sport, title: "Titre d'un article sur l'équipe nationale"}
+  opinion:
+    - {author: "Chroniqueur", title: "Titre d'une tribune sur une question citoyenne"}
+    - {author: "Chroniqueuse", title: "Titre d'une analyse sur l'actualité régionale"}
+  videos: ["Titre d'un reportage vidéo", "Podcast : le café du matin", "Titre d'une interview exclusive"]
+  media_title: "Vidéo & Podcast"
+  nl_title: "Le café du matin"
+  nl_text: "L'essentiel de l'actualité chaque matin, en bref et clairement."
+  nl_btn: "Suivez-nous"

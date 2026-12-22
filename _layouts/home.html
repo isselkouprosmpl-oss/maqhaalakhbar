@@ -1,14 +1,11 @@
 ---
 layout: default
 ---
-{%- assign L = page.lang -%}{%- assign t = site.data.i18n[L] -%}
+{%- assign L = page.lang -%}{%- assign t = site.data.i18n[L] -%}{%- assign demo = site.data.demo[L] -%}{%- assign S = site.data.settings -%}
 {%- assign posts_l = site.posts | where: "lang", L -%}
-{%- if posts_l.size == 0 -%}
-<div class="empty">☕ {{ t.empty }}</div>
-{%- else -%}
 {%- assign lead = posts_l | where_exp: "p", "p.featured == true" | first -%}{%- if lead == nil %}{% assign lead = posts_l.first %}{% endif -%}
-{%- assign lc = site.data.categories | where: "key", lead.category | first -%}
 <section class="hero">
+  {%- if lead %}{%- assign lc = site.data.categories | where: "key", lead.category | first -%}
   <a class="lead" href="{{ lead.url | relative_url }}">
     {%- if lead.image and lead.image != "" %}<img class="cover" src="{{ lead.image | relative_url }}" alt="">
     {%- elsif lead.video and lead.video != "" %}{% capture _id %}{% include ytid.html url=lead.video %}{% endcapture %}<img class="cover" src="https://i.ytimg.com/vi/{{ _id | strip }}/hqdefault.jpg" alt="">
@@ -16,34 +13,49 @@ layout: default
     <div class="txt">{% if lc %}<span class="tag" style="background:{{ lc.color }}">{{ lc[L] }}</span>{% endif %}
       <h2>{{ lead.title }}</h2>{% if lead.summary %}<p>{{ lead.summary | truncate: 200 }}</p>{% endif %}</div>
   </a>
+  {%- else %}
+  <div class="lead"><div class="ph">☕</div><span class="demo">{{ demo.label }}</span><div class="txt"><h2>{{ t.name }}</h2><p>{{ t.tagline }}</p></div></div>
+  {%- endif %}
   <div class="side">
     {%- assign n = 0 -%}
     {%- for p in posts_l -%}{%- if p.url != lead.url and n < 3 -%}{% include card.html post=p lang=L style="side" %}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- assign need = 3 | minus: n -%}
+    {%- if need > 0 %}{% for d in demo.posts limit: need %}{% include demo-card.html item=d lang=L style="side" %}{% endfor %}{% endif -%}
   </div>
 </section>
 <div class="cols">
   <section>
     <div class="sec-h"><h2>📰 {{ t.latest }}</h2></div>
     <div class="grid">
-      {%- assign n = 0 -%}
-      {%- for p in posts_l offset:1 -%}{%- if p.url != lead.url and n < 12 -%}{% include card.html post=p lang=L %}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      {%- assign used = n -%}{%- assign g = 0 -%}{%- assign i = 0 -%}
+      {%- for p in posts_l -%}{%- if p.url != lead.url -%}{%- assign i = i | plus: 1 -%}{%- if i > used and g < 12 -%}{% include card.html post=p lang=L %}{%- assign g = g | plus: 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+      {%- assign need = 6 | minus: g -%}
+      {%- if need > 0 %}{% for d in demo.posts offset: 3 limit: need %}{% include demo-card.html item=d lang=L %}{% endfor %}{% endif -%}
     </div>
   </section>
   <aside>
     {%- assign picks = posts_l | where_exp: "p", "p.featured == true" -%}{%- if picks.size < 3 %}{% assign picks = posts_l %}{% endif %}
     <div class="sec-h"><h2>⭐ {{ t.picks }}</h2></div>
-    <div class="box"><ol class="mr">{% for p in picks limit:5 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ol></div>
+    <div class="box"><ol class="mr">
+      {%- assign k = 0 -%}{%- for p in picks limit:5 -%}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{%- assign k = k | plus: 1 -%}{%- endfor -%}
+      {%- assign need = 5 | minus: k -%}{%- if need > 0 %}{% for d in demo.posts offset: 4 limit: need %}<li><span>{{ d.title }}</span></li>{% endfor %}{% endif -%}
+    </ol></div>
     {%- assign ops = posts_l | where: "category", "opinion" -%}
-    {%- if ops.size > 0 %}
-    <div class="box"><h4>✍️ {{ t.opinion }}</h4>{% for p in ops limit:3 %}<a class="op" href="{{ p.url | relative_url }}"><div class="av">✍️</div><div><small>{{ p.author }}</small><p>{{ p.title }}</p></div></a>{% endfor %}</div>
-    {%- endif %}
+    <div class="box"><h4>✍️ {{ t.opinion }}</h4>
+      {%- if ops.size > 0 %}{% for p in ops limit:3 %}<a class="op" href="{{ p.url | relative_url }}"><div class="av">✍️</div><div><small>{{ p.author }}</small><p>{{ p.title }}</p></div></a>{% endfor %}
+      {%- else %}{% for d in demo.opinion %}<div class="op demo-item"><div class="av">✍️</div><div><small>{{ d.author }}</small><p>{{ d.title }}</p></div></div>{% endfor %}{% endif %}
+    </div>
   </aside>
 </div>
-{%- endif -%}
 {%- assign vids = site.videos | where: "lang", L | sort: "date" | reverse -%}
-{%- if vids.size > 0 %}
 <section class="media">
-  <div class="sec-h"><h2>🎬 {{ t.videos }}</h2><a href="{{ t.videos_url | relative_url }}" style="color:var(--gold)">{{ t.all_videos }} {{ t.arrow }}</a></div>
-  <div class="vgrid">{% for v in vids limit:3 %}<div class="v">{% include yt.html url=v.youtube title=v.title %}<h3>{{ v.title }}</h3></div>{% endfor %}</div>
+  <div class="sec-h"><h2>🎬 {{ demo.media_title }}</h2><a href="{{ t.videos_url | relative_url }}" style="color:var(--gold)">{{ t.all_videos }} {{ t.arrow }}</a></div>
+  <div class="vgrid">
+    {%- assign vn = 0 -%}{%- for v in vids limit:3 -%}<div class="v">{% include yt.html url=v.youtube title=v.title %}<h3>{{ v.title }}</h3></div>{%- assign vn = vn | plus: 1 -%}{%- endfor -%}
+    {%- assign need = 3 | minus: vn -%}
+    {%- if need > 0 %}{% for d in demo.videos limit: need %}<div class="v demo-item"><div class="ph">{% if forloop.index == 2 %}🎙️{% endif %}<div class="play">{% if forloop.index == 2 %}🎧{% else %}▶{% endif %}</div></div><h3>{{ d }}</h3></div>{% endfor %}{% endif %}
+  </div>
 </section>
-{%- endif %}
+{%- assign follow = S.whatsapp | default: S.facebook | default: S.youtube | default: t.about_url -%}
+<section class="nl"><div class="cup">☕</div><div><h3>{{ demo.nl_title }}</h3><p>{{ demo.nl_text }}</p></div>
+  <a class="btn" style="margin-inline-start:auto;display:inline-flex;align-items:center" href="{{ follow }}" {% if follow contains 'http' %}target="_blank" rel="noopener"{% endif %}>{{ demo.nl_btn }}</a></section>

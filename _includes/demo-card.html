@@ -1,0 +1,8 @@
+{%- assign d = include.item -%}{%- assign _c = site.data.categories | where: "key", d.category | first -%}{%- assign _l = include.lang -%}{%- assign _lab = site.data.demo[_l].label -%}
+{%- if include.style == "side" -%}
+<div class="sitem demo-item"><div class="ph" style="background:linear-gradient(135deg,{{ _c.color }},#13254a)">{{ _c.icon }}<span class="demo">{{ _lab }}</span></div>
+  <div><span class="tag" style="background:{{ _c.color }}">{{ _c[_l] }}</span><h3>{{ d.title }}</h3><div class="meta">🕒 —</div></div></div>
+{%- else -%}
+<div class="card demo-item"><div class="ph" style="background:linear-gradient(135deg,{{ _c.color }},#13254a)">{{ _c.icon }}<span class="demo">{{ _lab }}</span></div>
+  <div class="b"><span class="tag" style="background:{{ _c.color }}">{{ _c[_l] }}</span><h3>{{ d.title }}</h3><div class="meta"><span>🕒 —</span></div></div></div>
+{%- endif -%}
